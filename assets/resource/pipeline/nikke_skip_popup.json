@@ -5,34 +5,99 @@
         "timeout": 20000,
         "max_hit": 12,
         "next": [
-            "跳过弹窗_活动公告关闭",
+            "跳过弹窗_公告面板关闭",
+            "跳过弹窗_战线突破关闭",
+            "跳过弹窗_物资面板",
             "跳过弹窗_H5公告关闭",
             "跳过弹窗_签到全部领取",
-            "跳过弹窗_物资获取",
             "跳过弹窗_判大厅"
         ],
         "on_error": [
             "跳过弹窗_未确认"
         ]
     },
-    "跳过弹窗_活动公告关闭": {
+    "跳过弹窗_公告面板关闭": {
         "recognition": "OCR",
-        "roi": [40, 300, 640, 100],
-        "expected": ["活动公告", "系统公告"],
+        "expected": "公告",
+        "roi": [
+            290,
+            248,
+            135,
+            58
+        ],
+        "threshold": 0.85,
         "action": "Click",
-        "target": [655, 276],
-        "post_delay": 1200,
-        "timeout": 3000,
+        "target": [
+            650,
+            271
+        ],
+        "post_delay": 1500,
+        "timeout": 6000,
         "next": [
+            "跳过弹窗_回到大厅_确认"
+        ],
+        "on_error": [
+            "跳过弹窗_回到大厅_确认"
+        ]
+    },
+    "跳过弹窗_战线突破关闭": {
+        "recognition": "OCR",
+        "expected": "战线突破",
+        "roi": [
+            40,
+            475,
+            320,
+            110
+        ],
+        "action": "Click",
+        "target": [
+            667,
+            464
+        ],
+        "post_delay": 1500,
+        "timeout": 6000,
+        "next": [
+            "跳过弹窗_回到大厅_确认"
+        ],
+        "on_error": [
+            "跳过弹窗_回到大厅_确认"
+        ]
+    },
+    "跳过弹窗_物资面板": {
+        "recognition": "OCR",
+        "expected": [
+            "奖励",
+            "任务"
+        ],
+        "roi": [
+            200,
+            540,
+            340,
+            80
+        ],
+        "action": "DoNothing",
+        "timeout": 6000,
+        "next": [
+            "跳过弹窗_物资获取"
+        ],
+        "on_error": [
             "跳过弹窗_回到大厅_确认"
         ]
     },
     "跳过弹窗_H5公告关闭": {
         "recognition": "OCR",
-        "roi": [200, 400, 360, 50],
+        "roi": [
+            200,
+            400,
+            360,
+            50
+        ],
         "expected": "敢问路在何方",
         "action": "Click",
-        "target": [660, 364],
+        "target": [
+            660,
+            364
+        ],
         "post_delay": 1500,
         "timeout": 3000,
         "next": [
@@ -41,10 +106,18 @@
     },
     "跳过弹窗_签到全部领取": {
         "recognition": "OCR",
-        "roi": [0, 1025, 720, 420],
+        "roi": [
+            0,
+            1025,
+            720,
+            420
+        ],
         "expected": "全部领取",
         "action": "Click",
-        "target": [562, 1344],
+        "target": [
+            562,
+            1344
+        ],
         "post_delay": 1500,
         "timeout": 3000,
         "next": [
@@ -53,21 +126,37 @@
     },
     "跳过弹窗_物资获取": {
         "recognition": "OCR",
-        "roi": [0, 1025, 720, 420],
         "expected": "获取",
+        "roi": [
+            120,
+            1250,
+            560,
+            90
+        ],
         "action": "Click",
         "post_delay": 1500,
-        "timeout": 3000,
+        "timeout": 6000,
         "next": [
             "跳过弹窗_领奖浮层"
+        ],
+        "on_error": [
+            "跳过弹窗_蓝线关闭"
         ]
     },
     "跳过弹窗_领奖浮层": {
         "recognition": "OCR",
-        "roi": [230, 900, 260, 180],
+        "roi": [
+            230,
+            900,
+            260,
+            180
+        ],
         "expected": "点击领取奖励",
         "action": "Click",
-        "target": [360, 962],
+        "target": [
+            360,
+            962
+        ],
         "post_delay": 1200,
         "timeout": 4000,
         "next": [
@@ -80,7 +169,10 @@
     "跳过弹窗_蓝线关闭": {
         "recognition": "DirectHit",
         "action": "Click",
-        "target": [360, 1413],
+        "target": [
+            360,
+            1413
+        ],
         "post_delay": 1500,
         "next": [
             "跳过弹窗_回到大厅_确认"
@@ -99,7 +191,12 @@
     },
     "跳过弹窗_判据_作战出击": {
         "recognition": "OCR",
-        "roi": [500, 1230, 200, 90],
+        "roi": [
+            500,
+            1230,
+            200,
+            90
+        ],
         "expected": "作战出击",
         "action": "DoNothing",
         "timeout": 3000,
@@ -109,7 +206,12 @@
     },
     "跳过弹窗_判据_方舟": {
         "recognition": "OCR",
-        "roi": [520, 1090, 170, 110],
+        "roi": [
+            520,
+            1090,
+            170,
+            110
+        ],
         "expected": "方舟",
         "action": "DoNothing",
         "timeout": 3000,
@@ -119,7 +221,12 @@
     },
     "跳过弹窗_判据_前哨基地": {
         "recognition": "OCR",
-        "roi": [100, 1230, 180, 90],
+        "roi": [
+            100,
+            1230,
+            180,
+            90
+        ],
         "expected": "前哨基地",
         "action": "DoNothing",
         "timeout": 3000,
