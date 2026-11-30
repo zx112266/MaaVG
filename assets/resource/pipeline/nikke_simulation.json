@@ -236,7 +236,7 @@
         "timeout": 12000,
         "next": [],
         "on_error": [
-            "模拟室_停"
+            "模拟室_关闭全屏弹窗"
         ]
     },
     "模拟室_结束": {
@@ -354,5 +354,67 @@
         "recognition": "DirectHit",
         "action": "StopTask",
         "next": []
+    },
+    "模拟室_关闭全屏弹窗": {
+        "recognition": "OCR",
+        "expected": "点击关闭画面",
+        "roi": [
+            150,
+            1290,
+            420,
+            90
+        ],
+        "action": "Click",
+        "target": [
+            30,
+            300
+        ],
+        "post_delay": 1200,
+        "timeout": 5000,
+        "next": [
+            "模拟室_关闭全屏弹窗_确认"
+        ],
+        "on_error": [
+            "模拟室_关闭全屏弹窗_确认"
+        ]
+    },
+    "模拟室_关闭全屏弹窗_确认": {
+        "recognition": "OCR",
+        "expected": "确认",
+        "roi": [
+            400,
+            900,
+            230,
+            100
+        ],
+        "action": "Click",
+        "target": [
+            505,
+            943
+        ],
+        "post_delay": 1500,
+        "timeout": 6000,
+        "next": [
+            "模拟室_确认大厅_二次"
+        ],
+        "on_error": [
+            "模拟室_确认大厅_二次"
+        ]
+    },
+    "模拟室_确认大厅_二次": {
+        "recognition": "OCR",
+        "expected": "付费商店",
+        "roi": [
+            95,
+            1045,
+            180,
+            60
+        ],
+        "action": "DoNothing",
+        "timeout": 8000,
+        "next": [],
+        "on_error": [
+            "模拟室_关闭全屏弹窗"
+        ]
     }
 }

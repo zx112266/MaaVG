@@ -458,3 +458,4 @@ _tmp_*.py
 
 # local scratch
 .tmp-mm/
+*.bak
