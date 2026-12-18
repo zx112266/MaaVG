@@ -2,74 +2,78 @@
     "咨询_入口": {
         "recognition": "DirectHit",
         "action": "DoNothing",
+        "timeout": 20000,
+        "max_hit": 40,
         "next": [
-            "咨询_判大厅"
+            "咨询_判大厅",
+            "咨询_判无次数",
+            "咨询_点指挥中心",
+            "咨询_卡片进入",
+            "咨询_场景点咨询",
+            "咨询_确认",
+            "咨询_面板批量咨询",
+            "咨询_批量咨询",
+            "咨询_领奖浮层",
+            "咨询_关闭全屏弹窗",
+            "咨询_关指挥中心",
+            "咨询_点前哨主页"
         ],
-        "timeout": 8000,
         "on_error": [
-            "咨询_结束"
+            "咨询_停"
         ]
     },
-    "咨询_判据_作战出击": {
+    "咨询_判大厅": {
         "recognition": "OCR",
-        "expected": "作战出击",
+        "expected": "商店",
         "roi": [
-            430,
-            1190,
-            290,
-            140
-        ],
-        "action": "DoNothing",
-        "next": [
-            "咨询_判据_方舟"
-        ],
-        "timeout": 8000,
-        "on_error": [
-            "咨询_结束"
-        ]
-    },
-    "咨询_判据_方舟": {
-        "recognition": "OCR",
-        "expected": "方舟",
-        "roi": [
-            500,
-            1080,
+            60,
+            1115,
             220,
-            120
+            90
         ],
         "action": "DoNothing",
+        "post_delay": 300,
+        "timeout": 3000,
         "next": [
-            "咨询_进前哨基地"
-        ],
-        "timeout": 6000,
-        "on_error": [
-            "咨询_结束"
+            "咨询_点前哨基地"
         ]
     },
-    "咨询_进前哨基地": {
+    "咨询_判无次数": {
+        "recognition": "OCR",
+        "expected": "^0/10$",
+        "roi": [
+            225,
+            370,
+            75,
+            48
+        ],
+        "action": "DoNothing",
+        "post_delay": 300,
+        "timeout": 3000,
+        "next": [
+            "咨询_回主页"
+        ]
+    },
+    "咨询_点前哨基地": {
         "recognition": "OCR",
         "expected": "前哨基地",
         "roi": [
-            112,
-            1238,
-            150,
-            76
+            40,
+            1200,
+            260,
+            130
         ],
         "action": "Click",
-        "target": [
-            225,
-            1265
-        ],
-        "post_delay": 2000,
+        "post_delay": 2500,
+        "timeout": 5000,
         "next": [
-            "咨询_进指挥中心"
+            "咨询_入口"
         ],
-        "timeout": 8000,
         "on_error": [
-            "咨询_结束"
+            "咨询_入口"
         ]
     },
-    "咨询_进指挥中心": {
+    "咨询_点指挥中心": {
         "recognition": "OCR",
         "expected": "指挥中心",
         "roi": [
@@ -83,13 +87,13 @@
             359,
             1368
         ],
-        "post_delay": 1800,
+        "post_delay": 2000,
+        "timeout": 5000,
         "next": [
-            "咨询_卡片进入"
+            "咨询_入口"
         ],
-        "timeout": 8000,
         "on_error": [
-            "咨询_结束"
+            "咨询_入口"
         ]
     },
     "咨询_卡片进入": {
@@ -102,17 +106,13 @@
             60
         ],
         "action": "Click",
-        "target": [
-            541,
-            1512
-        ],
         "post_delay": 2500,
+        "timeout": 5000,
         "next": [
-            "咨询_场景点咨询"
+            "咨询_入口"
         ],
-        "timeout": 8000,
         "on_error": [
-            "咨询_结束"
+            "咨询_入口"
         ]
     },
     "咨询_场景点咨询": {
@@ -125,17 +125,13 @@
             54
         ],
         "action": "Click",
-        "target": [
-            129,
-            992
-        ],
         "post_delay": 2500,
+        "timeout": 5000,
         "next": [
-            "咨询_批量咨询"
+            "咨询_入口"
         ],
-        "timeout": 8000,
         "on_error": [
-            "咨询_结束"
+            "咨询_回主页"
         ]
     },
     "咨询_批量咨询": {
@@ -148,15 +144,11 @@
             52
         ],
         "action": "Click",
-        "target": [
-            615,
-            1496
-        ],
         "post_delay": 2000,
+        "timeout": 5000,
         "next": [
-            "咨询_面板批量咨询"
+            "咨询_入口"
         ],
-        "timeout": 6000,
         "on_error": [
             "咨询_回主页"
         ]
@@ -171,15 +163,11 @@
             54
         ],
         "action": "Click",
-        "target": [
-            608,
-            1414
-        ],
         "post_delay": 1800,
+        "timeout": 5000,
         "next": [
-            "咨询_确认"
+            "咨询_入口"
         ],
-        "timeout": 4000,
         "on_error": [
             "咨询_回主页"
         ]
@@ -194,39 +182,43 @@
             55
         ],
         "action": "Click",
-        "target": [
-            529,
-            951
-        ],
         "post_delay": 2500,
+        "timeout": 5000,
         "next": [
-            "咨询_检测结果",
+            "咨询_领奖浮层",
             "咨询_回主页"
         ],
-        "timeout": 4000,
         "on_error": [
             "咨询_回主页"
         ]
     },
-    "咨询_检测结果": {
+    "咨询_领奖后": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 8000,
+        "max_hit": 20,
+        "next": [
+            "咨询_领奖浮层"
+        ],
+        "on_error": [
+            "咨询_回主页"
+        ]
+    },
+    "咨询_领奖浮层": {
         "recognition": "OCR",
-        "expected": "咨询结果",
+        "expected": "点击领取奖励",
         "roi": [
-            248,
-            468,
-            222,
-            82
+            220,
+            880,
+            320,
+            280
         ],
         "action": "Click",
-        "target": [
-            131,
-            237
-        ],
-        "post_delay": 2000,
+        "post_delay": 1800,
+        "timeout": 4000,
         "next": [
-            "咨询_回主页"
+            "咨询_领奖后"
         ],
-        "timeout": 6000,
         "on_error": [
             "咨询_回主页"
         ]
@@ -235,21 +227,18 @@
         "recognition": "OCR",
         "expected": "返回",
         "roi": [
-            60,
-            1455,
-            150,
-            70
+            20,
+            1440,
+            160,
+            90
         ],
         "action": "Click",
-        "target": [
-            195,
-            1492
-        ],
-        "post_delay": 10000,
+        "post_delay": 3000,
+        "timeout": 6000,
         "next": [
-            "咨询_确认大厅"
+            "咨询_确认大厅",
+            "咨询_关指挥中心"
         ],
-        "timeout": 8000,
         "on_error": [
             "咨询_回主页_重试"
         ]
@@ -261,133 +250,84 @@
             "主页"
         ],
         "roi": [
-            60,
-            1455,
-            150,
-            70
+            20,
+            1440,
+            160,
+            90
+        ],
+        "action": "Click",
+        "post_delay": 3000,
+        "timeout": 6000,
+        "next": [
+            "咨询_确认大厅",
+            "咨询_关指挥中心"
+        ],
+        "on_error": [
+            "咨询_停"
+        ]
+    },
+    "咨询_关指挥中心": {
+        "recognition": "OCR",
+        "expected": "指挥中心",
+        "roi": [
+            80,
+            1000,
+            300,
+            120
+        ],
+        "action": "Click",
+        "target": [
+            252,
+            1500
+        ],
+        "post_delay": 2000,
+        "timeout": 5000,
+        "next": [
+            "咨询_点前哨主页"
+        ],
+        "on_error": [
+            "咨询_停"
+        ]
+    },
+    "咨询_点前哨主页": {
+        "recognition": "OCR",
+        "expected": "指挥中心",
+        "roi": [
+            306,
+            1396,
+            104,
+            44
         ],
         "action": "Click",
         "target": [
             195,
             1492
         ],
-        "post_delay": 10000,
+        "post_delay": 2500,
+        "timeout": 15000,
         "next": [
             "咨询_确认大厅"
         ],
-        "timeout": 6000,
-        "on_error": [
-            "咨询_结束"
-        ]
-    },
-    "咨询_确认大厅": {
-        "recognition": "OCR",
-        "expected": "付费商店",
-        "roi": [
-            95,
-            1045,
-            180,
-            60
-        ],
-        "action": "DoNothing",
-        "post_delay": 1500,
-        "next": [],
-        "timeout": 12000,
         "on_error": [
             "咨询_关闭全屏弹窗"
         ]
     },
-    "咨询_确认方舟": {
+    "咨询_确认大厅": {
         "recognition": "OCR",
-        "expected": "方舟",
-        "roi": [
-            500,
-            1080,
-            220,
-            120
-        ],
-        "action": "DoNothing",
-        "next": [
-            "咨询_确认大厅"
-        ],
-        "timeout": 8000,
-        "on_error": [
-            "咨询_结束"
-        ]
-    },
-    "咨询_结束": {
-        "recognition": "DirectHit",
-        "action": "DoNothing",
-        "next": [
-            "咨询_确认大厅"
-        ],
-        "timeout": 3000
-    },
-    "咨询_判大厅": {
-        "recognition": "OCR",
-        "expected": "付费商店",
-        "roi": [
-            95,
-            1045,
-            180,
-            60
-        ],
-        "action": "DoNothing",
-        "post_delay": 500,
-        "timeout": 8000,
-        "next": [
-            "咨询_判据_作战出击"
-        ],
-        "on_error": [
-            "咨询_回大厅"
-        ]
-    },
-    "咨询_回大厅": {
-        "recognition": "OCR",
-        "expected": "返回",
+        "expected": "商店",
         "roi": [
             60,
-            1455,
-            140,
-            70
-        ],
-        "action": "Click",
-        "target": [
-            101,
-            1490
-        ],
-        "post_delay": 3000,
-        "timeout": 6000,
-        "next": [
-            "咨询_判大厅_二次"
-        ],
-        "on_error": [
-            "咨询_停"
-        ]
-    },
-    "咨询_判大厅_二次": {
-        "recognition": "OCR",
-        "expected": "付费商店",
-        "roi": [
-            95,
-            1045,
-            180,
-            60
+            1115,
+            220,
+            90
         ],
         "action": "DoNothing",
         "post_delay": 500,
-        "timeout": 8000,
-        "next": [
-            "咨询_判据_作战出击"
-        ],
+        "timeout": 12000,
+        "next": [],
         "on_error": [
-            "咨询_停"
+            "咨询_关闭全屏弹窗"
         ]
-    },
-    "咨询_停": {
-        "recognition": "DirectHit",
-        "action": "StopTask",
-        "next": []
     },
     "咨询_关闭全屏弹窗": {
         "recognition": "OCR",
@@ -406,13 +346,13 @@
         "post_delay": 1200,
         "timeout": 5000,
         "next": [
-            "咨询_关闭全屏弹窗_确认"
+            "咨询_通用确认"
         ],
         "on_error": [
-            "咨询_关闭全屏弹窗_确认"
+            "咨询_确认大厅"
         ]
     },
-    "咨询_关闭全屏弹窗_确认": {
+    "咨询_通用确认": {
         "recognition": "OCR",
         "expected": "确认",
         "roi": [
@@ -429,26 +369,15 @@
         "post_delay": 1500,
         "timeout": 6000,
         "next": [
-            "咨询_确认大厅_二次"
+            "咨询_确认大厅"
         ],
         "on_error": [
-            "咨询_确认大厅_二次"
+            "咨询_确认大厅"
         ]
     },
-    "咨询_确认大厅_二次": {
-        "recognition": "OCR",
-        "expected": "付费商店",
-        "roi": [
-            95,
-            1045,
-            180,
-            60
-        ],
-        "action": "DoNothing",
-        "timeout": 8000,
-        "next": [],
-        "on_error": [
-            "咨询_关闭全屏弹窗"
-        ]
+    "咨询_停": {
+        "recognition": "DirectHit",
+        "action": "StopTask",
+        "next": []
     }
 }

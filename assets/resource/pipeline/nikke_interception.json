@@ -2,27 +2,36 @@
     "拦截战_入口": {
         "recognition": "DirectHit",
         "action": "DoNothing",
+        "timeout": 20000,
+        "max_hit": 40,
         "next": [
-            "拦截战_判大厅"
+            "拦截战_判大厅",
+            "拦截战_判方舟内",
+            "拦截战_判次数用尽_入口",
+            "拦截战_判次数用尽_编队",
+            "拦截战_判挑战",
+            "拦截战_判快速战斗",
+            "拦截战_关闭全屏弹窗",
+            "拦截战_通用确认"
+        ],
+        "on_error": [
+            "拦截战_停"
         ]
     },
     "拦截战_判大厅": {
         "recognition": "OCR",
-        "expected": "付费商店",
+        "expected": "商店",
         "roi": [
-            95,
-            1045,
-            180,
-            60
+            60,
+            1115,
+            220,
+            90
         ],
         "action": "DoNothing",
-        "post_delay": 2500,
-        "timeout": 8000,
+        "post_delay": 300,
+        "timeout": 3000,
         "next": [
             "拦截战_点方舟"
-        ],
-        "on_error": [
-            "拦截战_回大厅"
         ]
     },
     "拦截战_点方舟": {
@@ -40,15 +49,31 @@
             1155
         ],
         "post_delay": 2500,
-        "timeout": 8000,
+        "timeout": 5000,
         "next": [
-            "拦截战_判_方舟内"
+            "拦截战_入口"
         ],
         "on_error": [
-            "拦截战_回大厅"
+            "拦截战_入口"
         ]
     },
-    "拦截战_判_方舟内": {
+    "拦截战_判方舟内": {
+        "recognition": "OCR",
+        "expected": "拦截战",
+        "roi": [
+            160,
+            1212,
+            110,
+            60
+        ],
+        "action": "DoNothing",
+        "post_delay": 300,
+        "timeout": 3000,
+        "next": [
+            "拦截战_点拦截战"
+        ]
+    },
+    "拦截战_点拦截战": {
         "recognition": "OCR",
         "expected": "拦截战",
         "roi": [
@@ -63,32 +88,59 @@
             1150
         ],
         "post_delay": 3500,
-        "timeout": 8000,
+        "timeout": 5000,
         "next": [
-            "拦截战_点挑战"
+            "拦截战_入口"
         ],
         "on_error": [
-            "拦截战_结束"
+            "拦截战_入口"
         ]
     },
-    "拦截战_判次数": {
+    "拦截战_判次数用尽_入口": {
         "recognition": "OCR",
-        "expected": [
-            "0/3"
-        ],
+        "expected": "0/3",
         "roi": [
-            20,
-            175,
-            290,
-            80
+            250,
+            1180,
+            220,
+            90
         ],
         "action": "DoNothing",
         "post_delay": 300,
-        "timeout": 6000,
+        "timeout": 3000,
         "next": [
             "拦截战_回主页"
+        ]
+    },
+    "拦截战_判次数用尽_编队": {
+        "recognition": "OCR",
+        "expected": "0/3",
+        "roi": [
+            430,
+            1465,
+            240,
+            50
         ],
-        "on_error": [
+        "action": "DoNothing",
+        "post_delay": 300,
+        "timeout": 3000,
+        "next": [
+            "拦截战_回主页"
+        ]
+    },
+    "拦截战_判挑战": {
+        "recognition": "OCR",
+        "expected": "挑战",
+        "roi": [
+            250,
+            1180,
+            220,
+            90
+        ],
+        "action": "DoNothing",
+        "post_delay": 300,
+        "timeout": 3000,
+        "next": [
             "拦截战_点挑战"
         ]
     },
@@ -107,15 +159,15 @@
             1245
         ],
         "post_delay": 3000,
-        "timeout": 8000,
+        "timeout": 6000,
         "next": [
-            "拦截战_识快速战斗"
+            "拦截战_入口"
         ],
         "on_error": [
-            "拦截战_回主页"
+            "拦截战_入口"
         ]
     },
-    "拦截战_识快速战斗": {
+    "拦截战_判快速战斗": {
         "recognition": "OCR",
         "expected": "每周快速战斗",
         "roi": [
@@ -189,7 +241,7 @@
             1455
         ],
         "post_delay": 3000,
-        "timeout": 8000,
+        "timeout": 5000,
         "next": [
             "拦截战_等结算"
         ],
@@ -233,7 +285,7 @@
         "post_delay": 2500,
         "timeout": 12000,
         "next": [
-            "拦截战_识快速战斗"
+            "拦截战_入口"
         ],
         "on_error": [
             "拦截战_回主页"
@@ -259,81 +311,26 @@
             "拦截战_确认大厅"
         ],
         "on_error": [
-            "拦截战_结束"
+            "拦截战_停"
         ]
     },
     "拦截战_确认大厅": {
         "recognition": "OCR",
-        "expected": "付费商店",
-        "roi": [
-            95,
-            1045,
-            180,
-            60
-        ],
-        "action": "DoNothing",
-        "post_delay": 500,
-        "timeout": 15000,
-        "next": [],
-        "on_error": [
-            "拦截战_关闭全屏弹窗"
-        ]
-    },
-    "拦截战_结束": {
-        "recognition": "DirectHit",
-        "action": "DoNothing",
-        "next": [
-            "拦截战_确认大厅"
-        ]
-    },
-    "拦截战_回大厅": {
-        "recognition": "OCR",
-        "expected": "返回",
+        "expected": "商店",
         "roi": [
             60,
-            1455,
-            140,
-            70
-        ],
-        "action": "Click",
-        "target": [
-            101,
-            1490
-        ],
-        "post_delay": 3000,
-        "timeout": 6000,
-        "next": [
-            "拦截战_判大厅_二次"
-        ],
-        "on_error": [
-            "拦截战_停"
-        ]
-    },
-    "拦截战_判大厅_二次": {
-        "recognition": "OCR",
-        "expected": "付费商店",
-        "roi": [
-            95,
-            1045,
-            180,
-            60
+            1115,
+            220,
+            90
         ],
         "action": "DoNothing",
-        "post_delay": 500,
-        "timeout": 8000,
-        "next": [
-            "拦截战_点方舟"
-        ],
+        "timeout": 12000,
+        "next": [],
         "on_error": [
-            "拦截战_回大厅"
+            "拦截战_大厅弹窗关闭"
         ]
     },
-    "拦截战_停": {
-        "recognition": "DirectHit",
-        "action": "StopTask",
-        "next": []
-    },
-    "拦截战_关闭全屏弹窗": {
+    "拦截战_大厅弹窗关闭": {
         "recognition": "OCR",
         "expected": "点击关闭画面",
         "roi": [
@@ -350,13 +347,13 @@
         "post_delay": 1200,
         "timeout": 5000,
         "next": [
-            "拦截战_关闭全屏弹窗_确认"
+            "拦截战_大厅弹窗确认"
         ],
         "on_error": [
-            "拦截战_关闭全屏弹窗_确认"
+            "拦截战_确认大厅"
         ]
     },
-    "拦截战_关闭全屏弹窗_确认": {
+    "拦截战_大厅弹窗确认": {
         "recognition": "OCR",
         "expected": "确认",
         "roi": [
@@ -373,26 +370,61 @@
         "post_delay": 1500,
         "timeout": 6000,
         "next": [
-            "拦截战_确认大厅_二次"
+            "拦截战_确认大厅"
         ],
         "on_error": [
-            "拦截战_确认大厅_二次"
+            "拦截战_确认大厅"
         ]
     },
-    "拦截战_确认大厅_二次": {
+    "拦截战_关闭全屏弹窗": {
         "recognition": "OCR",
-        "expected": "付费商店",
+        "expected": "点击关闭画面",
         "roi": [
-            95,
-            1045,
-            180,
-            60
+            150,
+            1290,
+            420,
+            90
         ],
-        "action": "DoNothing",
-        "timeout": 8000,
-        "next": [],
+        "action": "Click",
+        "target": [
+            30,
+            300
+        ],
+        "post_delay": 1200,
+        "timeout": 4000,
+        "next": [
+            "拦截战_通用确认"
+        ],
         "on_error": [
-            "拦截战_关闭全屏弹窗"
+            "拦截战_入口"
         ]
+    },
+    "拦截战_通用确认": {
+        "recognition": "OCR",
+        "expected": "确认",
+        "roi": [
+            400,
+            900,
+            230,
+            100
+        ],
+        "action": "Click",
+        "target": [
+            505,
+            943
+        ],
+        "post_delay": 1500,
+        "timeout": 4000,
+        "next": [
+            "拦截战_入口"
+        ],
+        "on_error": [
+            "拦截战_入口"
+        ]
+    },
+    "拦截战_停": {
+        "recognition": "DirectHit",
+        "action": "StopTask",
+        "next": []
     }
 }

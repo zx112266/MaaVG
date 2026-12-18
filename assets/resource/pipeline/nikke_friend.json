@@ -8,12 +8,12 @@
     },
     "好友_判大厅": {
         "recognition": "OCR",
-        "expected": "付费商店",
+        "expected": "商店",
         "roi": [
-            95,
-            1045,
-            180,
-            60
+            60,
+            1115,
+            220,
+            90
         ],
         "action": "DoNothing",
         "post_delay": 500,
@@ -27,17 +27,20 @@
     },
     "好友_点好友": {
         "recognition": "OCR",
-        "expected": "好友",
+        "expected": "^好友$",
         "roi": [
-            620,
-            560,
-            80,
-            60
+            600,
+            380,
+            120,
+            300
         ],
         "action": "Click",
-        "target": [
-            655,
-            588
+        "target": true,
+        "target_offset": [
+            0,
+            -34,
+            0,
+            0
         ],
         "post_delay": 2500,
         "timeout": 8000,
@@ -45,7 +48,33 @@
             "好友_判面板"
         ],
         "on_error": [
-            "好友_结束"
+            "好友_点好友_重试"
+        ]
+    },
+    "好友_点好友_重试": {
+        "recognition": "OCR",
+        "expected": "^好友$",
+        "roi": [
+            600,
+            380,
+            120,
+            300
+        ],
+        "action": "Click",
+        "target": true,
+        "target_offset": [
+            0,
+            -34,
+            0,
+            0
+        ],
+        "post_delay": 2500,
+        "timeout": 8000,
+        "next": [
+            "好友_判面板"
+        ],
+        "on_error": [
+            "好友_回大厅"
         ]
     },
     "好友_判面板": {
@@ -143,12 +172,12 @@
     },
     "好友_确认大厅": {
         "recognition": "OCR",
-        "expected": "付费商店",
+        "expected": "商店",
         "roi": [
-            95,
-            1045,
-            180,
-            60
+            60,
+            1115,
+            220,
+            90
         ],
         "action": "DoNothing",
         "post_delay": 500,
@@ -190,12 +219,12 @@
     },
     "好友_判大厅_二次": {
         "recognition": "OCR",
-        "expected": "付费商店",
+        "expected": "商店",
         "roi": [
-            95,
-            1045,
-            180,
-            60
+            60,
+            1115,
+            220,
+            90
         ],
         "action": "DoNothing",
         "post_delay": 500,
@@ -260,12 +289,12 @@
     },
     "好友_确认大厅_二次": {
         "recognition": "OCR",
-        "expected": "付费商店",
+        "expected": "商店",
         "roi": [
-            95,
-            1045,
-            180,
-            60
+            60,
+            1115,
+            220,
+            90
         ],
         "action": "DoNothing",
         "timeout": 8000,

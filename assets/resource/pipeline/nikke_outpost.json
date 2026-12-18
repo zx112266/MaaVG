@@ -2,80 +2,114 @@
     "前哨_入口": {
         "recognition": "DirectHit",
         "action": "DoNothing",
-        "timeout": 15000,
+        "timeout": 20000,
+        "max_hit": 30,
         "next": [
-            "前哨_判大厅"
+            "前哨_判防御面板",
+            "前哨_判城镇",
+            "前哨_判大厅",
+            "前哨_领奖浮层"
+        ],
+        "on_error": [
+            "前哨_停"
         ]
     },
-    "前哨_关公告弹窗": {
+    "前哨_判大厅": {
         "recognition": "OCR",
-        "expected": [
-            "活动公告",
-            "系统公告"
-        ],
+        "expected": "商店",
         "roi": [
-            40,
-            300,
-            640,
-            100
-        ],
-        "action": "Click",
-        "target": [
-            655,
-            276
-        ],
-        "post_delay": 1200,
-        "timeout": 3000,
-        "next": [
-            "前哨_判据_作战出击"
-        ]
-    },
-    "前哨_判据_作战出击": {
-        "recognition": "OCR",
-        "expected": "作战出击",
-        "roi": [
-            500,
-            1230,
-            200,
+            60,
+            1115,
+            220,
             90
         ],
         "action": "DoNothing",
-        "timeout": 6000,
-        "next": [
-            "前哨_判据_方舟"
-        ]
-    },
-    "前哨_判据_方舟": {
-        "recognition": "OCR",
-        "expected": "方舟",
-        "roi": [
-            520,
-            1090,
-            170,
-            110
-        ],
-        "action": "DoNothing",
+        "post_delay": 300,
         "timeout": 3000,
         "next": [
-            "前哨_点击前哨防御"
+            "前哨_点大厅前哨基地"
         ]
     },
-    "前哨_点击前哨防御": {
+    "前哨_点大厅前哨基地": {
+        "recognition": "OCR",
+        "expected": "前哨基地",
+        "roi": [
+            40,
+            1200,
+            260,
+            130
+        ],
+        "action": "Click",
+        "post_delay": 2500,
+        "timeout": 5000,
+        "next": [
+            "前哨_入口"
+        ],
+        "on_error": [
+            "前哨_入口"
+        ]
+    },
+    "前哨_判城镇": {
+        "recognition": "OCR",
+        "expected": "前哨基地",
+        "roi": [
+            0,
+            100,
+            180,
+            80
+        ],
+        "action": "DoNothing",
+        "post_delay": 300,
+        "timeout": 3000,
+        "next": [
+            "前哨_点城镇防御卡片"
+        ]
+    },
+    "前哨_点城镇防御卡片": {
         "recognition": "DirectHit",
         "action": "Click",
         "target": [
-            146,
-            1348
+            576,
+            1484
         ],
-        "post_delay": 3000,
+        "post_delay": 2500,
         "next": [
-            "前哨_检测一举歼灭"
-        ],
-        "on_error": [
-            "前哨_检测获得奖励"
+            "前哨_入口"
         ]
     },
-    "前哨_检测一举歼灭": {
+    "前哨_判防御面板": {
+        "recognition": "OCR",
+        "expected": "防御前哨基地",
+        "roi": [
+            60,
+            270,
+            320,
+            80
+        ],
+        "action": "DoNothing",
+        "post_delay": 300,
+        "timeout": 3000,
+        "next": [
+            "前哨_面板循环"
+        ]
+    },
+    "前哨_面板循环": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 20000,
+        "max_hit": 40,
+        "next": [
+            "前哨_领奖浮层",
+            "前哨_歼灭弹窗",
+            "前哨_判无奖励",
+            "前哨_判一举歼灭红点",
+            "前哨_点获得奖励"
+        ],
+        "on_error": [
+            "前哨_停"
+        ]
+    },
+    "前哨_判一举歼灭红点": {
         "recognition": "ColorMatch",
         "roi": [
             323,
@@ -102,43 +136,19 @@
         "connected": false,
         "action": "Click",
         "target": [
-            252,
-            1235
+            237,
+            1237
         ],
         "post_delay": 1500,
-        "timeout": 5000,
+        "timeout": 3000,
         "next": [
-            "前哨_进行歼灭"
+            "前哨_歼灭弹窗"
         ],
         "on_error": [
-            "前哨_检测获得奖励"
+            "前哨_面板循环"
         ]
     },
-    "前哨_进行歼灭": {
-        "recognition": "OCR",
-        "expected": "进行歼灭",
-        "roi": [
-            380,
-            1080,
-            180,
-            70
-        ],
-        "action": "Click",
-        "target_offset": [
-            0,
-            14
-        ],
-        "post_delay": 2500,
-        "timeout": 8000,
-        "next": [
-            "前哨_进行歼灭_校验"
-        ],
-        "on_error": [
-            "前哨_领取奖励_歼灭",
-            "前哨_检测获得奖励"
-        ]
-    },
-    "前哨_进行歼灭_校验": {
+    "前哨_歼灭弹窗": {
         "recognition": "OCR",
         "expected": "进行歼灭",
         "roi": [
@@ -148,16 +158,39 @@
             70
         ],
         "action": "DoNothing",
-        "post_delay": 500,
-        "timeout": 2500,
+        "timeout": 6000,
         "next": [
-            "前哨_进行歼灭_重试"
+            "前哨_弹窗付费检测",
+            "前哨_点进行歼灭"
         ],
         "on_error": [
-            "前哨_领取奖励_歼灭"
+            "前哨_面板循环"
         ]
     },
-    "前哨_进行歼灭_重试": {
+    "前哨_弹窗付费检测": {
+        "recognition": "OCR",
+        "expected": "\\d+",
+        "roi": [
+            390,
+            1100,
+            70,
+            55
+        ],
+        "action": "Click",
+        "target": [
+            168,
+            1124
+        ],
+        "post_delay": 1500,
+        "timeout": 1200,
+        "next": [
+            "前哨_面板循环"
+        ],
+        "on_error": [
+            "前哨_面板循环"
+        ]
+    },
+    "前哨_点进行歼灭": {
         "recognition": "OCR",
         "expected": "进行歼灭",
         "roi": [
@@ -167,248 +200,78 @@
             70
         ],
         "action": "Click",
-        "target_offset": [
-            0,
-            20
-        ],
         "post_delay": 2500,
-        "timeout": 6000,
+        "timeout": 3000,
         "next": [
-            "前哨_领取奖励_歼灭"
+            "前哨_领奖后"
         ],
         "on_error": [
-            "前哨_检测获得奖励"
+            "前哨_面板循环"
         ]
     },
-    "前哨_领取奖励_歼灭": {
-        "recognition": "OCR",
-        "expected": "点击领取奖励",
-        "roi": [
-            200,
-            880,
-            320,
-            260
-        ],
-        "action": "Click",
-        "target_offset": [
-            0,
-            14
-        ],
-        "post_delay": 2000,
-        "timeout": 10000,
-        "next": [
-            "前哨_领取奖励_歼灭_重试",
-            "前哨_检测获得奖励"
-        ],
-        "on_error": [
-            "前哨_检测获得奖励"
-        ]
-    },
-    "前哨_领取奖励_歼灭_重试": {
-        "recognition": "OCR",
-        "expected": "点击领取奖励",
-        "roi": [
-            200,
-            880,
-            320,
-            260
-        ],
-        "action": "Click",
-        "target_offset": [
-            0,
-            14
-        ],
-        "post_delay": 2000,
-        "timeout": 6000,
-        "next": [
-            "前哨_检测获得奖励"
-        ],
-        "on_error": [
-            "前哨_检测获得奖励"
-        ]
-    },
-    "前哨_检测获得奖励": {
+    "前哨_点获得奖励": {
         "recognition": "OCR",
         "expected": "获得奖励",
         "roi": [
-            455,
-            1205,
-            145,
-            60
+            60,
+            1180,
+            600,
+            120
         ],
         "action": "Click",
-        "target": [
-            503,
-            1232
-        ],
         "post_delay": 2500,
-        "timeout": 8000,
+        "timeout": 5000,
         "next": [
-            "前哨_领取奖励_获得"
+            "前哨_领奖后"
         ],
         "on_error": [
-            "前哨_关闭面板"
+            "前哨_面板循环"
         ]
     },
-    "前哨_领取奖励_获得": {
+    "前哨_领奖后": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 8000,
+        "max_hit": 20,
+        "next": [
+            "前哨_领奖浮层"
+        ],
+        "on_error": [
+            "前哨_面板循环"
+        ]
+    },
+    "前哨_领奖浮层": {
         "recognition": "OCR",
         "expected": "点击领取奖励",
         "roi": [
-            200,
+            220,
             880,
             320,
-            400
+            280
         ],
         "action": "Click",
-        "target_offset": [
-            0,
-            14
-        ],
-        "post_delay": 2000,
-        "timeout": 15000,
+        "post_delay": 1800,
+        "timeout": 4000,
         "next": [
-            "前哨_领取奖励_获得_重试",
-            "前哨_检测获得奖励_重试1"
+            "前哨_领奖后"
         ],
         "on_error": [
-            "前哨_检测获得奖励_重试1"
+            "前哨_面板循环"
         ]
     },
-    "前哨_领取奖励_获得_重试": {
+    "前哨_判无奖励": {
         "recognition": "OCR",
-        "expected": "点击领取奖励",
+        "expected": "目前没有获得的奖励",
         "roi": [
             200,
-            880,
-            320,
-            400
+            1000,
+            340,
+            100
         ],
-        "action": "Click",
-        "target_offset": [
-            0,
-            14
-        ],
-        "post_delay": 2000,
-        "timeout": 8000,
+        "action": "DoNothing",
+        "post_delay": 500,
+        "timeout": 3000,
         "next": [
-            "前哨_关闭面板"
-        ],
-        "on_error": [
-            "前哨_检测获得奖励_重试1"
-        ]
-    },
-    "前哨_检测获得奖励_重试1": {
-        "recognition": "OCR",
-        "expected": "获得奖励",
-        "roi": [
-            455,
-            1205,
-            145,
-            60
-        ],
-        "action": "Click",
-        "target": [
-            503,
-            1232
-        ],
-        "post_delay": 2500,
-        "timeout": 8000,
-        "next": [
-            "前哨_领取奖励_获得2"
-        ],
-        "on_error": [
-            "前哨_关闭面板"
-        ]
-    },
-    "前哨_领取奖励_获得2": {
-        "recognition": "OCR",
-        "expected": "点击领取奖励",
-        "roi": [
-            200,
-            880,
-            320,
-            400
-        ],
-        "action": "Click",
-        "target_offset": [
-            0,
-            14
-        ],
-        "post_delay": 2000,
-        "timeout": 15000,
-        "next": [
-            "前哨_领取奖励_获得2_重试"
-        ],
-        "on_error": [
-            "前哨_检测获得奖励_重试2"
-        ]
-    },
-    "前哨_领取奖励_获得2_重试": {
-        "recognition": "OCR",
-        "expected": "点击领取奖励",
-        "roi": [
-            200,
-            880,
-            320,
-            400
-        ],
-        "action": "Click",
-        "target_offset": [
-            0,
-            14
-        ],
-        "post_delay": 2000,
-        "timeout": 8000,
-        "next": [
-            "前哨_关闭面板"
-        ],
-        "on_error": [
-            "前哨_检测获得奖励_重试2"
-        ]
-    },
-    "前哨_检测获得奖励_重试2": {
-        "recognition": "OCR",
-        "expected": "获得奖励",
-        "roi": [
-            455,
-            1205,
-            145,
-            60
-        ],
-        "action": "Click",
-        "target": [
-            503,
-            1232
-        ],
-        "post_delay": 2500,
-        "timeout": 8000,
-        "next": [
-            "前哨_领取奖励_获得3"
-        ],
-        "on_error": [
-            "前哨_关闭面板"
-        ]
-    },
-    "前哨_领取奖励_获得3": {
-        "recognition": "OCR",
-        "expected": "点击领取奖励",
-        "roi": [
-            200,
-            880,
-            320,
-            400
-        ],
-        "action": "Click",
-        "target_offset": [
-            0,
-            14
-        ],
-        "post_delay": 2000,
-        "timeout": 12000,
-        "next": [
-            "前哨_关闭面板"
-        ],
-        "on_error": [
             "前哨_关闭面板"
         ]
     },
@@ -427,142 +290,44 @@
             298
         ],
         "post_delay": 2000,
-        "timeout": 6000,
+        "timeout": 5000,
         "next": [
-            "前哨_确认回到大厅",
-            "前哨_关闭面板_重试"
-        ]
-    },
-    "前哨_关闭面板_重试": {
-        "recognition": "OCR",
-        "expected": "防御前哨基地",
-        "roi": [
-            60,
-            270,
-            320,
-            80
-        ],
-        "action": "Click",
-        "target": [
-            645,
-            298
-        ],
-        "post_delay": 2000,
-        "timeout": 6000,
-        "next": [
-            "前哨_确认回到大厅"
+            "前哨_返回大厅"
         ],
         "on_error": [
-            "前哨_结束"
+            "前哨_面板循环"
         ]
     },
-    "前哨_确认回到大厅": {
-        "recognition": "OCR",
-        "expected": "作战出击",
-        "roi": [
-            500,
-            1230,
-            200,
-            90
-        ],
-        "action": "DoNothing",
-        "post_delay": 1500,
-        "timeout": 8000,
-        "next": [
-            "前哨_确认大厅"
-        ],
-        "on_error": [
-            "前哨_结束"
-        ]
-    },
-    "前哨_结束": {
-        "recognition": "DirectHit",
-        "action": "DoNothing",
-        "timeout": 3000,
-        "next": [
-            "前哨_确认大厅"
-        ]
-    },
-    "前哨_判大厅": {
-        "recognition": "OCR",
-        "expected": "付费商店",
-        "roi": [
-            95,
-            1045,
-            180,
-            60
-        ],
-        "action": "DoNothing",
-        "post_delay": 500,
-        "timeout": 8000,
-        "next": [
-            "前哨_关公告弹窗",
-            "前哨_判据_作战出击"
-        ],
-        "on_error": [
-            "前哨_回大厅"
-        ]
-    },
-    "前哨_回大厅": {
+    "前哨_返回大厅": {
         "recognition": "OCR",
         "expected": "返回",
         "roi": [
-            60,
-            1455,
-            140,
-            70
+            20,
+            1440,
+            160,
+            90
         ],
         "action": "Click",
-        "target": [
-            101,
-            1490
-        ],
         "post_delay": 3000,
-        "timeout": 6000,
+        "timeout": 5000,
         "next": [
-            "前哨_判大厅_二次"
+            "前哨_确认大厅"
         ],
         "on_error": [
             "前哨_停"
         ]
-    },
-    "前哨_判大厅_二次": {
-        "recognition": "OCR",
-        "expected": "付费商店",
-        "roi": [
-            95,
-            1045,
-            180,
-            60
-        ],
-        "action": "DoNothing",
-        "post_delay": 500,
-        "timeout": 8000,
-        "next": [
-            "前哨_关公告弹窗",
-            "前哨_判据_作战出击"
-        ],
-        "on_error": [
-            "前哨_停"
-        ]
-    },
-    "前哨_停": {
-        "recognition": "DirectHit",
-        "action": "StopTask",
-        "next": []
     },
     "前哨_确认大厅": {
         "recognition": "OCR",
-        "expected": "付费商店",
+        "expected": "商店",
         "roi": [
-            95,
-            1045,
-            180,
-            60
+            60,
+            1115,
+            220,
+            90
         ],
         "action": "DoNothing",
-        "post_delay": 500,
-        "timeout": 8000,
+        "timeout": 12000,
         "next": [],
         "on_error": [
             "前哨_关闭全屏弹窗"
@@ -585,13 +350,13 @@
         "post_delay": 1200,
         "timeout": 5000,
         "next": [
-            "前哨_关闭全屏弹窗_确认"
+            "前哨_通用确认"
         ],
         "on_error": [
-            "前哨_关闭全屏弹窗_确认"
+            "前哨_确认大厅"
         ]
     },
-    "前哨_关闭全屏弹窗_确认": {
+    "前哨_通用确认": {
         "recognition": "OCR",
         "expected": "确认",
         "roi": [
@@ -608,26 +373,15 @@
         "post_delay": 1500,
         "timeout": 6000,
         "next": [
-            "前哨_确认大厅_二次"
+            "前哨_确认大厅"
         ],
         "on_error": [
-            "前哨_确认大厅_二次"
+            "前哨_确认大厅"
         ]
     },
-    "前哨_确认大厅_二次": {
-        "recognition": "OCR",
-        "expected": "付费商店",
-        "roi": [
-            95,
-            1045,
-            180,
-            60
-        ],
-        "action": "DoNothing",
-        "timeout": 8000,
-        "next": [],
-        "on_error": [
-            "前哨_关闭全屏弹窗"
-        ]
+    "前哨_停": {
+        "recognition": "DirectHit",
+        "action": "StopTask",
+        "next": []
     }
 }

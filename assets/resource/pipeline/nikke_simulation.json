@@ -2,15 +2,75 @@
     "模拟室_入口": {
         "recognition": "DirectHit",
         "action": "DoNothing",
-        "timeout": 8000,
+        "timeout": 20000,
+        "max_hit": 40,
         "next": [
-            "模拟室_判大厅"
+            "模拟室_判CMOS弹窗",
+            "模拟室_判大厅",
+            "模拟室_判方舟内",
+            "模拟室_判开始模拟",
+            "模拟室_判出战面板"
         ],
         "on_error": [
-            "模拟室_结束"
+            "模拟室_停"
         ]
     },
-    "模拟室_判据_大厅": {
+    "模拟室_判CMOS弹窗": {
+        "recognition": "OCR",
+        "expected": "超频新赛季",
+        "roi": [
+            230,
+            760,
+            330,
+            60
+        ],
+        "action": "DoNothing",
+        "post_delay": 300,
+        "timeout": 3000,
+        "next": [
+            "模拟室_CMOS确认"
+        ]
+    },
+    "模拟室_CMOS确认": {
+        "recognition": "OCR",
+        "expected": "确认",
+        "roi": [
+            290,
+            865,
+            140,
+            70
+        ],
+        "action": "Click",
+        "target": [
+            358,
+            898
+        ],
+        "post_delay": 1500,
+        "timeout": 5000,
+        "next": [
+            "模拟室_入口"
+        ],
+        "on_error": [
+            "模拟室_入口"
+        ]
+    },
+    "模拟室_判大厅": {
+        "recognition": "OCR",
+        "expected": "商店",
+        "roi": [
+            60,
+            1115,
+            220,
+            90
+        ],
+        "action": "DoNothing",
+        "post_delay": 300,
+        "timeout": 3000,
+        "next": [
+            "模拟室_点方舟"
+        ]
+    },
+    "模拟室_点方舟": {
         "recognition": "OCR",
         "expected": "方舟",
         "roi": [
@@ -25,15 +85,15 @@
             1155
         ],
         "post_delay": 2500,
-        "timeout": 8000,
+        "timeout": 5000,
         "next": [
-            "模拟室_判据_方舟内"
+            "模拟室_入口"
         ],
         "on_error": [
-            "模拟室_结束"
+            "模拟室_入口"
         ]
     },
-    "模拟室_判据_方舟内": {
+    "模拟室_判方舟内": {
         "recognition": "OCR",
         "expected": "模拟室",
         "roi": [
@@ -43,16 +103,13 @@
             55
         ],
         "action": "DoNothing",
-        "post_delay": 600,
-        "timeout": 8000,
+        "post_delay": 300,
+        "timeout": 3000,
         "next": [
-            "模拟室_点击模拟室"
-        ],
-        "on_error": [
-            "模拟室_结束"
+            "模拟室_点模拟室"
         ]
     },
-    "模拟室_点击模拟室": {
+    "模拟室_点模拟室": {
         "recognition": "OCR",
         "expected": "模拟室",
         "roi": [
@@ -67,16 +124,15 @@
             805
         ],
         "post_delay": 2500,
-        "timeout": 6000,
+        "timeout": 5000,
         "next": [
-            "模拟室_识开始模拟",
-            "模拟室_识出战面板"
+            "模拟室_入口"
         ],
         "on_error": [
-            "模拟室_识出战面板"
+            "模拟室_入口"
         ]
     },
-    "模拟室_识开始模拟": {
+    "模拟室_判开始模拟": {
         "recognition": "OCR",
         "expected": "开始模拟",
         "roi": [
@@ -91,15 +147,15 @@
             952
         ],
         "post_delay": 2500,
-        "timeout": 8000,
+        "timeout": 5000,
         "next": [
-            "模拟室_识快速模拟"
+            "模拟室_判快速模拟"
         ],
         "on_error": [
-            "模拟室_识出战面板"
+            "模拟室_入口"
         ]
     },
-    "模拟室_识快速模拟": {
+    "模拟室_判快速模拟": {
         "recognition": "OCR",
         "expected": "快速模拟",
         "roi": [
@@ -110,15 +166,15 @@
         ],
         "action": "DoNothing",
         "post_delay": 600,
-        "timeout": 6000,
+        "timeout": 4000,
         "next": [
-            "模拟室_判按钮颜色_快速模拟"
+            "模拟室_判按钮颜色"
         ],
         "on_error": [
-            "模拟室_识出战面板"
+            "模拟室_入口"
         ]
     },
-    "模拟室_判按钮颜色_快速模拟": {
+    "模拟室_判按钮颜色": {
         "recognition": "ColorMatch",
         "roi": [
             445,
@@ -151,10 +207,144 @@
         "post_delay": 2500,
         "timeout": 6000,
         "next": [
+            "模拟室_判增益选择",
             "模拟室_识模拟结束"
         ],
         "on_error": [
-            "模拟室_识出战面板"
+            "模拟室_入口"
+        ]
+    },
+    "模拟室_判增益选择": {
+        "recognition": "OCR",
+        "expected": "跳过增益效果选择",
+        "roi": [
+            250,
+            1275,
+            230,
+            55
+        ],
+        "action": "DoNothing",
+        "post_delay": 300,
+        "timeout": 3000,
+        "next": [
+            "模拟室_点跳过增益"
+        ]
+    },
+    "模拟室_点跳过增益": {
+        "recognition": "OCR",
+        "expected": "跳过增益效果选择",
+        "roi": [
+            250,
+            1275,
+            230,
+            55
+        ],
+        "action": "Click",
+        "target": true,
+        "post_delay": 2000,
+        "timeout": 6000,
+        "next": [
+            "模拟室_判出战面板"
+        ],
+        "on_error": [
+            "模拟室_入口"
+        ]
+    },
+    "模拟室_判出战面板": {
+        "recognition": "OCR",
+        "expected": "进入战斗",
+        "roi": [
+            465,
+            1435,
+            180,
+            65
+        ],
+        "action": "DoNothing",
+        "post_delay": 300,
+        "timeout": 6000,
+        "next": [
+            "模拟室_点模拟结束_右上"
+        ],
+        "on_error": [
+            "模拟室_入口"
+        ]
+    },
+    "模拟室_点模拟结束_右上": {
+        "recognition": "OCR",
+        "expected": "模拟结束",
+        "roi": [
+            560,
+            175,
+            140,
+            70
+        ],
+        "action": "Click",
+        "target": true,
+        "post_delay": 2000,
+        "timeout": 6000,
+        "next": [
+            "模拟室_判模拟通关"
+        ],
+        "on_error": [
+            "模拟室_入口"
+        ]
+    },
+    "模拟室_判模拟通关": {
+        "recognition": "OCR",
+        "expected": "模拟通关",
+        "roi": [
+            290,
+            1215,
+            160,
+            80
+        ],
+        "action": "DoNothing",
+        "post_delay": 300,
+        "timeout": 5000,
+        "next": [
+            "模拟室_通关返回"
+        ],
+        "on_error": [
+            "模拟室_入口"
+        ]
+    },
+    "模拟室_通关返回": {
+        "recognition": "OCR",
+        "expected": "返回",
+        "roi": [
+            20,
+            1440,
+            160,
+            90
+        ],
+        "action": "Click",
+        "target": [
+            103,
+            1494
+        ],
+        "post_delay": 2500,
+        "timeout": 6000,
+        "next": [
+            "模拟室_方舟回主页"
+        ],
+        "on_error": [
+            "模拟室_入口"
+        ]
+    },
+    "模拟室_方舟回主页": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            195,
+            1492
+        ],
+        "post_delay": 8000,
+        "timeout": 5000,
+        "next": [
+            "模拟室_确认大厅"
+        ],
+        "on_error": [
+            "模拟室_确认大厅"
         ]
     },
     "模拟室_识模拟结束": {
@@ -177,26 +367,7 @@
             "模拟室_回主页"
         ],
         "on_error": [
-            "模拟室_点跳过增益"
-        ]
-    },
-    "模拟室_点跳过增益": {
-        "recognition": "OCR",
-        "expected": "跳过增益效果选择",
-        "roi": [
-            255,
-            1320,
-            214,
-            40
-        ],
-        "action": "Click",
-        "post_delay": 2000,
-        "timeout": 6000,
-        "next": [
-            "模拟室_识出战面板"
-        ],
-        "on_error": [
-            "模拟室_识出战面板"
+            "模拟室_入口"
         ]
     },
     "模拟室_回主页": {
@@ -219,141 +390,24 @@
             "模拟室_确认大厅"
         ],
         "on_error": [
-            "模拟室_结束"
+            "模拟室_入口"
         ]
     },
     "模拟室_确认大厅": {
         "recognition": "OCR",
-        "expected": "付费商店",
+        "expected": "商店",
         "roi": [
-            95,
-            1045,
-            180,
-            60
+            60,
+            1115,
+            220,
+            90
         ],
         "action": "DoNothing",
-        "post_delay": 800,
         "timeout": 12000,
         "next": [],
         "on_error": [
             "模拟室_关闭全屏弹窗"
         ]
-    },
-    "模拟室_结束": {
-        "recognition": "DirectHit",
-        "action": "DoNothing",
-        "timeout": 3000,
-        "next": [
-            "模拟室_确认大厅"
-        ]
-    },
-    "模拟室_识出战面板": {
-        "recognition": "OCR",
-        "expected": "进入战斗",
-        "roi": [
-            465,
-            1435,
-            180,
-            65
-        ],
-        "action": "DoNothing",
-        "post_delay": 300,
-        "timeout": 6000,
-        "next": [
-            "模拟室_点模拟结束_右上"
-        ],
-        "on_error": [
-            "模拟室_识模拟结束"
-        ]
-    },
-    "模拟室_点模拟结束_右上": {
-        "recognition": "OCR",
-        "expected": "模拟结束",
-        "roi": [
-            568,
-            180,
-            120,
-            52
-        ],
-        "action": "Click",
-        "target": [
-            625,
-            207
-        ],
-        "post_delay": 2500,
-        "timeout": 6000,
-        "next": [
-            "模拟室_回主页"
-        ],
-        "on_error": [
-            "模拟室_回主页"
-        ]
-    },
-    "模拟室_判大厅": {
-        "recognition": "OCR",
-        "expected": "付费商店",
-        "roi": [
-            95,
-            1045,
-            180,
-            60
-        ],
-        "action": "DoNothing",
-        "post_delay": 500,
-        "timeout": 8000,
-        "next": [
-            "模拟室_判据_大厅"
-        ],
-        "on_error": [
-            "模拟室_回大厅"
-        ]
-    },
-    "模拟室_回大厅": {
-        "recognition": "OCR",
-        "expected": "返回",
-        "roi": [
-            60,
-            1455,
-            140,
-            70
-        ],
-        "action": "Click",
-        "target": [
-            101,
-            1490
-        ],
-        "post_delay": 3000,
-        "timeout": 6000,
-        "next": [
-            "模拟室_判大厅_二次"
-        ],
-        "on_error": [
-            "模拟室_停"
-        ]
-    },
-    "模拟室_判大厅_二次": {
-        "recognition": "OCR",
-        "expected": "付费商店",
-        "roi": [
-            95,
-            1045,
-            180,
-            60
-        ],
-        "action": "DoNothing",
-        "post_delay": 500,
-        "timeout": 8000,
-        "next": [
-            "模拟室_判据_大厅"
-        ],
-        "on_error": [
-            "模拟室_停"
-        ]
-    },
-    "模拟室_停": {
-        "recognition": "DirectHit",
-        "action": "StopTask",
-        "next": []
     },
     "模拟室_关闭全屏弹窗": {
         "recognition": "OCR",
@@ -372,13 +426,13 @@
         "post_delay": 1200,
         "timeout": 5000,
         "next": [
-            "模拟室_关闭全屏弹窗_确认"
+            "模拟室_通用确认"
         ],
         "on_error": [
-            "模拟室_关闭全屏弹窗_确认"
+            "模拟室_确认大厅"
         ]
     },
-    "模拟室_关闭全屏弹窗_确认": {
+    "模拟室_通用确认": {
         "recognition": "OCR",
         "expected": "确认",
         "roi": [
@@ -395,26 +449,15 @@
         "post_delay": 1500,
         "timeout": 6000,
         "next": [
-            "模拟室_确认大厅_二次"
+            "模拟室_确认大厅"
         ],
         "on_error": [
-            "模拟室_确认大厅_二次"
+            "模拟室_确认大厅"
         ]
     },
-    "模拟室_确认大厅_二次": {
-        "recognition": "OCR",
-        "expected": "付费商店",
-        "roi": [
-            95,
-            1045,
-            180,
-            60
-        ],
-        "action": "DoNothing",
-        "timeout": 8000,
-        "next": [],
-        "on_error": [
-            "模拟室_关闭全屏弹窗"
-        ]
+    "模拟室_停": {
+        "recognition": "DirectHit",
+        "action": "StopTask",
+        "next": []
     }
 }

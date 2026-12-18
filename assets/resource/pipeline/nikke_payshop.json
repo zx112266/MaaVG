@@ -1,5 +1,39 @@
 {
     "付费商店_入口": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 30000,
+        "max_hit": 30,
+        "next": [
+            "付费商店_已在商店",
+            "付费商店_点入口",
+            "付费商店_关闭全屏弹窗",
+            "付费商店_通用确认"
+        ],
+        "on_error": [
+            "付费商店_停"
+        ]
+    },
+    "付费商店_已在商店": {
+        "recognition": "OCR",
+        "expected": [
+            "限时礼包",
+            "普通礼包"
+        ],
+        "roi": [
+            300,
+            185,
+            340,
+            90
+        ],
+        "action": "DoNothing",
+        "post_delay": 300,
+        "timeout": 5000,
+        "next": [
+            "付费商店_选普通礼包"
+        ]
+    },
+    "付费商店_点入口": {
         "recognition": "OCR",
         "expected": "付费商店",
         "roi": [
@@ -14,313 +48,12 @@
             1077
         ],
         "post_delay": 2500,
-        "next": [
-            "付费商店_判大厅"
-        ],
-        "on_error": [
-            "付费商店_等待加载"
-        ]
-    },
-    "付费商店_等待加载": {
-        "recognition": "OCR",
-        "expected": [
-            "限时礼包",
-            "普通礼包"
-        ],
-        "roi": [
-            300,
-            185,
-            340,
-            90
-        ],
-        "action": "DoNothing",
-        "next": [
-            "付费商店_选礼包页签"
-        ],
-        "on_error": [
-            "付费商店_选礼包页签"
-        ]
-    },
-    "付费商店_选礼包页签": {
-        "action": "Click",
-        "target": [
-            155,
-            360
-        ],
-        "post_delay": 2000,
-        "next": [
-            "付费商店_等待普通礼包页"
-        ],
-        "on_error": [
-            "付费商店_等待普通礼包页"
-        ]
-    },
-    "付费商店_等待普通礼包页": {
-        "recognition": "OCR",
-        "expected": "普通礼包",
-        "roi": [
-            300,
-            185,
-            340,
-            70
-        ],
-        "action": "DoNothing",
-        "next": [
-            "付费商店_每日_页签"
-        ],
-        "on_error": [
-            "付费商店_每日_页签"
-        ]
-    },
-    "付费商店_每日_页签": {
-        "action": "Click",
-        "target": [
-            297,
-            447
-        ],
-        "post_delay": 1800,
-        "next": [
-            "付费商店_每日_已售罄",
-            "付费商店_每日_可领取"
-        ],
-        "on_error": [
-            "付费商店_每日_已售罄",
-            "付费商店_每日_可领取"
-        ]
-    },
-    "付费商店_每日_已售罄": {
-        "recognition": "OCR",
-        "expected": "售罄",
-        "roi": [
-            40,
-            690,
-            220,
-            80
-        ],
-        "action": "DoNothing",
-        "next": [
-            "付费商店_每周_页签"
-        ],
-        "on_error": [
-            "付费商店_每周_页签"
-        ]
-    },
-    "付费商店_每日_可领取": {
-        "recognition": "OCR",
-        "expected": "免费",
-        "roi": [
-            100,
-            860,
-            90,
-            60
-        ],
-        "action": "Click",
-        "target": [
-            137,
-            894
-        ],
-        "post_delay": 1500,
-        "next": [
-            "付费商店_领取奖励_每日"
-        ],
-        "on_error": [
-            "付费商店_领取奖励_每日"
-        ]
-    },
-    "付费商店_领取奖励_每日": {
-        "recognition": "OCR",
-        "expected": "点击领取奖励",
-        "roi": [
-            240,
-            935,
-            240,
-            60
-        ],
-        "action": "Click",
-        "target": [
-            360,
-            962
-        ],
-        "post_delay": 1800,
-        "next": [
-            "付费商店_每周_页签"
-        ],
-        "on_error": [
-            "付费商店_每周_页签"
-        ]
-    },
-    "付费商店_每周_页签": {
-        "action": "Click",
-        "target": [
-            487,
-            447
-        ],
-        "post_delay": 1800,
-        "next": [
-            "付费商店_每周_已售罄",
-            "付费商店_每周_可领取"
-        ],
-        "on_error": [
-            "付费商店_每周_已售罄",
-            "付费商店_每周_可领取"
-        ]
-    },
-    "付费商店_每周_已售罄": {
-        "recognition": "OCR",
-        "expected": "售罄",
-        "roi": [
-            40,
-            690,
-            220,
-            80
-        ],
-        "action": "DoNothing",
-        "next": [
-            "付费商店_返回大厅"
-        ],
-        "on_error": [
-            "付费商店_返回大厅"
-        ]
-    },
-    "付费商店_每周_可领取": {
-        "recognition": "OCR",
-        "expected": "免费",
-        "roi": [
-            100,
-            860,
-            90,
-            60
-        ],
-        "action": "Click",
-        "target": [
-            137,
-            894
-        ],
-        "post_delay": 1500,
-        "next": [
-            "付费商店_领取奖励_每周"
-        ],
-        "on_error": [
-            "付费商店_领取奖励_每周"
-        ]
-    },
-    "付费商店_领取奖励_每周": {
-        "recognition": "OCR",
-        "expected": "点击领取奖励",
-        "roi": [
-            240,
-            935,
-            240,
-            60
-        ],
-        "action": "Click",
-        "target": [
-            360,
-            962
-        ],
-        "post_delay": 1800,
-        "next": [
-            "付费商店_返回大厅"
-        ],
-        "on_error": [
-            "付费商店_返回大厅"
-        ]
-    },
-    "付费商店_返回大厅": {
-        "action": "Click",
-        "target": [
-            70,
-            1464
-        ],
-        "post_delay": 2000,
-        "next": [
-            "付费商店_确认大厅"
-        ],
-        "on_error": [
-            "付费商店_确认大厅"
-        ]
-    },
-    "付费商店_判大厅": {
-        "recognition": "OCR",
-        "expected": "付费商店",
-        "roi": [
-            95,
-            1045,
-            180,
-            60
-        ],
-        "action": "DoNothing",
-        "post_delay": 500,
         "timeout": 8000,
         "next": [
-            "付费商店_等待加载"
+            "付费商店_入口"
         ],
         "on_error": [
-            "付费商店_回大厅"
-        ]
-    },
-    "付费商店_回大厅": {
-        "recognition": "OCR",
-        "expected": "返回",
-        "roi": [
-            60,
-            1455,
-            140,
-            70
-        ],
-        "action": "Click",
-        "target": [
-            101,
-            1490
-        ],
-        "post_delay": 3000,
-        "timeout": 6000,
-        "next": [
-            "付费商店_判大厅_二次"
-        ],
-        "on_error": [
-            "付费商店_停"
-        ]
-    },
-    "付费商店_判大厅_二次": {
-        "recognition": "OCR",
-        "expected": "付费商店",
-        "roi": [
-            95,
-            1045,
-            180,
-            60
-        ],
-        "action": "DoNothing",
-        "post_delay": 500,
-        "timeout": 8000,
-        "next": [
-            "付费商店_等待加载"
-        ],
-        "on_error": [
-            "付费商店_停"
-        ]
-    },
-    "付费商店_停": {
-        "recognition": "DirectHit",
-        "action": "StopTask",
-        "next": []
-    },
-    "付费商店_确认大厅": {
-        "recognition": "OCR",
-        "expected": "付费商店",
-        "roi": [
-            95,
-            1045,
-            180,
-            60
-        ],
-        "action": "DoNothing",
-        "post_delay": 500,
-        "timeout": 8000,
-        "next": [],
-        "on_error": [
-            "付费商店_关闭全屏弹窗"
+            "付费商店_入口"
         ]
     },
     "付费商店_关闭全屏弹窗": {
@@ -340,13 +73,13 @@
         "post_delay": 1200,
         "timeout": 5000,
         "next": [
-            "付费商店_关闭全屏弹窗_确认"
+            "付费商店_通用确认"
         ],
         "on_error": [
-            "付费商店_关闭全屏弹窗_确认"
+            "付费商店_入口"
         ]
     },
-    "付费商店_关闭全屏弹窗_确认": {
+    "付费商店_通用确认": {
         "recognition": "OCR",
         "expected": "确认",
         "roi": [
@@ -363,26 +96,354 @@
         "post_delay": 1500,
         "timeout": 6000,
         "next": [
-            "付费商店_确认大厅_二次"
+            "付费商店_入口"
         ],
         "on_error": [
-            "付费商店_确认大厅_二次"
+            "付费商店_入口"
         ]
     },
-    "付费商店_确认大厅_二次": {
+    "付费商店_选普通礼包": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            155,
+            360
+        ],
+        "post_delay": 2000,
+        "timeout": 15000,
+        "max_hit": 3,
+        "next": [
+            "付费商店_等待普通礼包页"
+        ],
+        "on_error": [
+            "付费商店_停"
+        ]
+    },
+    "付费商店_等待普通礼包页": {
         "recognition": "OCR",
-        "expected": "付费商店",
+        "expected": "普通礼包",
         "roi": [
-            95,
-            1045,
-            180,
-            60
+            300,
+            185,
+            340,
+            70
         ],
         "action": "DoNothing",
+        "timeout": 20000,
+        "next": [
+            "付费商店_每日_页签"
+        ],
+        "on_error": [
+            "付费商店_停"
+        ]
+    },
+    "付费商店_每日_页签": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            297,
+            447
+        ],
+        "post_delay": 1800,
+        "timeout": 15000,
+        "next": [
+            "付费商店_每日_已售罄",
+            "付费商店_每日_可领取"
+        ],
+        "on_error": [
+            "付费商店_每周_页签"
+        ]
+    },
+    "付费商店_每日_已售罄": {
+        "recognition": "OCR",
+        "expected": "售罄",
+        "roi": [
+            40,
+            690,
+            220,
+            80
+        ],
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "付费商店_每周_页签"
+        ]
+    },
+    "付费商店_每日_可领取": {
+        "recognition": "OCR",
+        "expected": "免费",
+        "roi": [
+            100,
+            860,
+            90,
+            60
+        ],
+        "action": "Click",
+        "target": [
+            137,
+            894
+        ],
+        "post_delay": 1500,
         "timeout": 8000,
+        "next": [
+            "付费商店_领取奖励_每日"
+        ],
+        "on_error": [
+            "付费商店_每日_页签"
+        ]
+    },
+    "付费商店_领取奖励_每日": {
+        "recognition": "OCR",
+        "expected": "点击领取奖励",
+        "roi": [
+            240,
+            935,
+            240,
+            60
+        ],
+        "action": "Click",
+        "target": [
+            360,
+            962
+        ],
+        "post_delay": 1200,
+        "timeout": 4000,
+        "next": [
+            "付费商店_领奖后_每日"
+        ],
+        "on_error": [
+            "付费商店_每周_页签"
+        ]
+    },
+    "付费商店_领奖后_每日": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 3000,
+        "max_hit": 4,
+        "next": [
+            "付费商店_领奖浮层_每日"
+        ],
+        "on_error": [
+            "付费商店_每周_页签"
+        ]
+    },
+    "付费商店_领奖浮层_每日": {
+        "recognition": "OCR",
+        "expected": "点击领取奖励",
+        "roi": [
+            240,
+            935,
+            240,
+            60
+        ],
+        "action": "Click",
+        "target": [
+            360,
+            962
+        ],
+        "post_delay": 1200,
+        "timeout": 3000,
+        "next": [
+            "付费商店_领奖后_每日"
+        ],
+        "on_error": [
+            "付费商店_每周_页签"
+        ]
+    },
+    "付费商店_每周_页签": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            487,
+            447
+        ],
+        "post_delay": 1800,
+        "timeout": 15000,
+        "next": [
+            "付费商店_每周_已售罄",
+            "付费商店_每周_可领取"
+        ],
+        "on_error": [
+            "付费商店_返回大厅"
+        ]
+    },
+    "付费商店_每周_已售罄": {
+        "recognition": "OCR",
+        "expected": "售罄",
+        "roi": [
+            40,
+            690,
+            220,
+            80
+        ],
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "付费商店_返回大厅"
+        ]
+    },
+    "付费商店_每周_可领取": {
+        "recognition": "OCR",
+        "expected": "免费",
+        "roi": [
+            100,
+            860,
+            90,
+            60
+        ],
+        "action": "Click",
+        "target": [
+            137,
+            894
+        ],
+        "post_delay": 1500,
+        "timeout": 8000,
+        "next": [
+            "付费商店_领取奖励_每周"
+        ],
+        "on_error": [
+            "付费商店_每周_页签"
+        ]
+    },
+    "付费商店_领取奖励_每周": {
+        "recognition": "OCR",
+        "expected": "点击领取奖励",
+        "roi": [
+            240,
+            935,
+            240,
+            60
+        ],
+        "action": "Click",
+        "target": [
+            360,
+            962
+        ],
+        "post_delay": 1200,
+        "timeout": 4000,
+        "next": [
+            "付费商店_领奖后_每周"
+        ],
+        "on_error": [
+            "付费商店_领奖后_每周"
+        ]
+    },
+    "付费商店_领奖后_每周": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 3000,
+        "max_hit": 4,
+        "next": [
+            "付费商店_领奖浮层_每周"
+        ],
+        "on_error": [
+            "付费商店_返回大厅"
+        ]
+    },
+    "付费商店_领奖浮层_每周": {
+        "recognition": "OCR",
+        "expected": "点击领取奖励",
+        "roi": [
+            240,
+            935,
+            240,
+            60
+        ],
+        "action": "Click",
+        "target": [
+            360,
+            962
+        ],
+        "post_delay": 1200,
+        "timeout": 3000,
+        "next": [
+            "付费商店_领奖后_每周"
+        ],
+        "on_error": [
+            "付费商店_返回大厅"
+        ]
+    },
+    "付费商店_返回大厅": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            70,
+            1464
+        ],
+        "post_delay": 2000,
+        "timeout": 15000,
+        "next": [
+            "付费商店_确认大厅"
+        ],
+        "on_error": [
+            "付费商店_确认大厅"
+        ]
+    },
+    "付费商店_确认大厅": {
+        "recognition": "OCR",
+        "expected": "商店",
+        "roi": [
+            60,
+            1115,
+            220,
+            90
+        ],
+        "action": "DoNothing",
+        "timeout": 12000,
         "next": [],
         "on_error": [
-            "付费商店_关闭全屏弹窗"
+            "付费商店_大厅弹窗关闭"
         ]
+    },
+    "付费商店_大厅弹窗关闭": {
+        "recognition": "OCR",
+        "expected": "点击关闭画面",
+        "roi": [
+            150,
+            1290,
+            420,
+            90
+        ],
+        "action": "Click",
+        "target": [
+            30,
+            300
+        ],
+        "post_delay": 1200,
+        "timeout": 5000,
+        "next": [
+            "付费商店_大厅弹窗确认"
+        ],
+        "on_error": [
+            "付费商店_确认大厅"
+        ]
+    },
+    "付费商店_大厅弹窗确认": {
+        "recognition": "OCR",
+        "expected": "确认",
+        "roi": [
+            400,
+            900,
+            230,
+            100
+        ],
+        "action": "Click",
+        "target": [
+            505,
+            943
+        ],
+        "post_delay": 1500,
+        "timeout": 6000,
+        "next": [
+            "付费商店_确认大厅"
+        ],
+        "on_error": [
+            "付费商店_确认大厅"
+        ]
+    },
+    "付费商店_停": {
+        "recognition": "DirectHit",
+        "action": "StopTask",
+        "next": []
     }
 }
