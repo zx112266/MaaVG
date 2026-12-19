@@ -5,14 +5,12 @@
         "timeout": 20000,
         "max_hit": 40,
         "next": [
+            "[JumpBack]通用_回大厅",
             "模拟室_判CMOS弹窗",
             "模拟室_判大厅",
             "模拟室_判方舟内",
             "模拟室_判开始模拟",
             "模拟室_判出战面板"
-        ],
-        "on_error": [
-            "模拟室_停"
         ]
     },
     "模拟室_判CMOS弹窗": {
@@ -404,7 +402,6 @@
         ],
         "action": "DoNothing",
         "timeout": 12000,
-        "next": [],
         "on_error": [
             "模拟室_关闭全屏弹窗"
         ]
@@ -454,10 +451,5 @@
         "on_error": [
             "模拟室_确认大厅"
         ]
-    },
-    "模拟室_停": {
-        "recognition": "DirectHit",
-        "action": "StopTask",
-        "next": []
     }
 }
