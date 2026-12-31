@@ -37,13 +37,163 @@
             90
         ],
         "action": "Click",
-        "target": [
-            30,
-            300
-        ],
+        "target": true,
         "timeout": 5000,
         "post_delay": 1200,
         "max_hit": 3
+    },
+    "通用_领奖浮层": {
+        "recognition": "OCR",
+        "expected": "点击领取奖励",
+        "roi": [
+            200,
+            850,
+            350,
+            220
+        ],
+        "action": "Click",
+        "target": true,
+        "timeout": 3000,
+        "post_delay": 1500,
+        "max_hit": 12
+    },
+    "通用_点击扭蛋": {
+        "recognition": "OCR",
+        "expected": "点击进行扭蛋",
+        "roi": [
+            260,
+            1100,
+            210,
+            90
+        ],
+        "action": "Click",
+        "target": true,
+        "timeout": 2000,
+        "post_delay": 1500,
+        "max_hit": 5
+    },
+    "通用_全部领取_每日签到": {
+        "recognition": "And",
+        "all_of": [
+            {
+                "recognition": "OCR",
+                "expected": "全部领取",
+                "roi": [
+                    440,
+                    1305,
+                    250,
+                    70
+                ]
+            },
+            {
+                "recognition": "ColorMatch",
+                "method": 40,
+                "lower": [
+                    [
+                        95,
+                        120,
+                        100
+                    ]
+                ],
+                "upper": [
+                    [
+                        125,
+                        255,
+                        255
+                    ]
+                ],
+                "count": 3000,
+                "roi": [
+                    440,
+                    1305,
+                    250,
+                    70
+                ]
+            }
+        ],
+        "box_index": 0,
+        "action": "Click",
+        "target": true,
+        "timeout": 2000,
+        "post_delay": 1500,
+        "max_hit": 2
+    },
+    "通用_全部领取_登录奖励": {
+        "recognition": "And",
+        "all_of": [
+            {
+                "recognition": "OCR",
+                "expected": "全部领取",
+                "roi": [
+                    390,
+                    1455,
+                    280,
+                    75
+                ]
+            },
+            {
+                "recognition": "ColorMatch",
+                "method": 40,
+                "lower": [
+                    [
+                        95,
+                        120,
+                        100
+                    ]
+                ],
+                "upper": [
+                    [
+                        125,
+                        255,
+                        255
+                    ]
+                ],
+                "count": 3000,
+                "roi": [
+                    390,
+                    1455,
+                    280,
+                    75
+                ]
+            }
+        ],
+        "box_index": 0,
+        "action": "Click",
+        "target": true,
+        "timeout": 2000,
+        "post_delay": 1500,
+        "max_hit": 2
+    },
+    "通用_右上弹窗X": {
+        "recognition": "TemplateMatch",
+        "template": "events/popup_x.png",
+        "roi": [
+            560,
+            150,
+            160,
+            180
+        ],
+        "threshold": 0.85,
+        "action": "Click",
+        "target": true,
+        "timeout": 2000,
+        "post_delay": 1200,
+        "max_hit": 4
+    },
+    "通用_点返回文字": {
+        "recognition": "OCR",
+        "expected": "返回",
+        "roi": [
+            20,
+            1440,
+            200,
+            90
+        ],
+        "action": "Click",
+        "target": true,
+        "timeout": 2000,
+        "post_delay": 2000,
+        "max_hit": 5
     },
     "通用_通用确认": {
         "recognition": "OCR",

@@ -2,17 +2,23 @@
     "跳过弹窗_回到大厅_确认": {
         "recognition": "DirectHit",
         "action": "DoNothing",
-        "timeout": 20000,
-        "max_hit": 12,
+        "timeout": 30000,
+        "max_hit": 80,
         "next": [
-            "[JumpBack]通用_回大厅",
-            "跳过弹窗_关闭全屏弹窗",
+            "[JumpBack]通用_领奖浮层",
+            "[JumpBack]通用_点击扭蛋",
+            "[JumpBack]通用_全部领取_每日签到",
+            "[JumpBack]通用_全部领取_登录奖励",
+            "[JumpBack]跳过弹窗_关闭全屏弹窗",
+            "[JumpBack]通用_右上弹窗X",
+            "[JumpBack]通用_点返回文字",
             "跳过弹窗_公告面板关闭",
             "跳过弹窗_战线突破关闭",
             "跳过弹窗_物资面板",
             "跳过弹窗_H5公告关闭",
-            "跳过弹窗_签到全部领取",
-            "跳过弹窗_判大厅"
+            "[JumpBack]通用_关闭窗口",
+            "[JumpBack]通用_通用确认",
+            "跳过弹窗_判据_商店"
         ]
     },
     "跳过弹窗_关闭全屏弹窗": {
@@ -25,41 +31,10 @@
             90
         ],
         "action": "Click",
-        "target": [
-            30,
-            300
-        ],
+        "target": true,
         "post_delay": 1200,
         "timeout": 5000,
-        "next": [
-            "跳过弹窗_关闭全屏弹窗_确认"
-        ],
-        "on_error": [
-            "跳过弹窗_关闭全屏弹窗_确认"
-        ]
-    },
-    "跳过弹窗_关闭全屏弹窗_确认": {
-        "recognition": "OCR",
-        "expected": "确认",
-        "roi": [
-            400,
-            900,
-            230,
-            100
-        ],
-        "action": "Click",
-        "target": [
-            505,
-            943
-        ],
-        "post_delay": 1500,
-        "timeout": 6000,
-        "next": [
-            "跳过弹窗_回到大厅_确认"
-        ],
-        "on_error": [
-            "跳过弹窗_回到大厅_确认"
-        ]
+        "max_hit": 4
     },
     "跳过弹窗_公告面板关闭": {
         "recognition": "OCR",
@@ -147,26 +122,6 @@
         "timeout": 3000,
         "next": [
             "跳过弹窗_回到大厅_确认"
-        ]
-    },
-    "跳过弹窗_签到全部领取": {
-        "recognition": "OCR",
-        "roi": [
-            0,
-            1025,
-            720,
-            420
-        ],
-        "expected": "全部领取",
-        "action": "Click",
-        "target": [
-            562,
-            1344
-        ],
-        "post_delay": 1500,
-        "timeout": 3000,
-        "next": [
-            "跳过弹窗_领奖浮层"
         ]
     },
     "跳过弹窗_物资获取": {
