@@ -2777,5 +2777,700 @@
         "on_error": [
             "活动2_剧情2_点进入战斗"
         ]
+    },
+    "活动1_剧情2_入口": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 180000,
+        "max_hit": 120,
+        "next": [
+            "[JumpBack]通用_回大厅",
+            "活动1_剧情2_判快速战斗弹窗",
+            "活动1_剧情2_判故事结算",
+            "活动1_剧情2_判对话页",
+            "活动1_剧情2_判区域切换",
+            "活动1_剧情2_判STORY2列表",
+            "活动1_剧情2_判故事详情",
+            "活动1_剧情2_判剧情活动页",
+            "活动1_剧情2_判STORY1列表",
+            "活动1_剧情2_判活动大厅",
+            "活动1_剧情2_点活动入口",
+            "活动1_剧情2_点刷新按钮",
+            "[JumpBack]通用_关闭全屏弹窗",
+            "[JumpBack]通用_通用确认"
+        ]
+    },
+    "活动1_剧情2_点活动入口": {
+        "recognition": "TemplateMatch",
+        "template": "events/ice_dragon_saga.png",
+        "roi": [
+            372,
+            1297,
+            328,
+            119
+        ],
+        "threshold": 0.8,
+        "action": "Click",
+        "target": [
+            536,
+            1356
+        ],
+        "post_delay": 3000,
+        "timeout": 5000,
+        "next": [
+            "活动1_剧情2_入口"
+        ],
+        "on_error": [
+            "活动1_剧情2_点刷新按钮"
+        ]
+    },
+    "活动1_剧情2_点刷新按钮": {
+        "recognition": "TemplateMatch",
+        "template": "events/refresh_btn.png",
+        "roi": [
+            660,
+            1392,
+            64,
+            58
+        ],
+        "threshold": 0.8,
+        "action": "Click",
+        "target": [
+            692,
+            1421
+        ],
+        "post_delay": 2000,
+        "max_hit": 6,
+        "timeout": 5000,
+        "next": [
+            "活动1_剧情2_入口"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_判活动大厅": {
+        "recognition": "OCR",
+        "expected": "活动地区",
+        "roi": [
+            0,
+            100,
+            160,
+            70
+        ],
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "活动1_剧情2_点STORY_II",
+            "活动1_剧情2_点STORY_I"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_点STORY_II": {
+        "recognition": "OCR",
+        "expected": [
+            "STORYII",
+            "STORY II"
+        ],
+        "roi": [
+            60,
+            1270,
+            180,
+            62
+        ],
+        "action": "Click",
+        "target": true,
+        "post_delay": 2000,
+        "timeout": 8000,
+        "max_hit": 1,
+        "next": [
+            "活动1_剧情2_入口"
+        ],
+        "on_error": [
+            "活动1_剧情2_点STORY_I"
+        ]
+    },
+    "活动1_剧情2_点STORY_I": {
+        "recognition": "OCR",
+        "expected": [
+            "STORYI",
+            "STORY I"
+        ],
+        "roi": [
+            60,
+            1205,
+            200,
+            52
+        ],
+        "action": "Click",
+        "target": true,
+        "post_delay": 2000,
+        "timeout": 8000,
+        "max_hit": 1,
+        "next": [
+            "活动1_剧情2_入口"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_判剧情活动页": {
+        "recognition": "OCR",
+        "expected": "剧情活动",
+        "roi": [
+            0,
+            110,
+            130,
+            50
+        ],
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "活动1_剧情2_判票数零_剧情活动",
+            "活动1_剧情2_点ENTER"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_判票数零_剧情活动": {
+        "recognition": "OCR",
+        "expected": "0/5",
+        "roi": [
+            370,
+            95,
+            130,
+            60
+        ],
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "活动1_剧情2_点返回_剧情活动_零票"
+        ]
+    },
+    "活动1_剧情2_点返回_剧情活动_零票": {
+        "recognition": "OCR",
+        "expected": "返回",
+        "roi": [
+            55,
+            1455,
+            110,
+            70
+        ],
+        "action": "Click",
+        "target": [
+            102,
+            1492
+        ],
+        "post_delay": 2500,
+        "timeout": 8000,
+        "next": [
+            "活动1_剧情2_结束"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_点ENTER": {
+        "recognition": "OCR",
+        "expected": "ENTER",
+        "roi": [
+            100,
+            1000,
+            520,
+            500
+        ],
+        "action": "Click",
+        "target": true,
+        "post_delay": 2000,
+        "timeout": 8000,
+        "next": [
+            "活动1_剧情2_入口"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_判STORY2列表": {
+        "recognition": "OCR",
+        "expected": [
+            "NORMAL",
+            "HARD"
+        ],
+        "roi": [
+            230,
+            1390,
+            490,
+            170
+        ],
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "活动1_剧情2_滚到底"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_滚到底": {
+        "recognition": "DirectHit",
+        "action": "Swipe",
+        "begin": [
+            360,
+            1250
+        ],
+        "end": [
+            360,
+            450
+        ],
+        "duration": 400,
+        "post_delay": 800,
+        "timeout": 3000,
+        "next": [
+            "活动1_剧情2_关卡_处理"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_关卡_处理": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 5000,
+        "next": [
+            "活动1_剧情2_关卡_票零",
+            "活动1_剧情2_关卡_12已清",
+            "活动1_剧情2_关卡_12存在",
+            "活动1_剧情2_关卡_ACCESS"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_关卡_票零": {
+        "recognition": "OCR",
+        "expected": "0/5",
+        "roi": [
+            560,
+            370,
+            150,
+            90
+        ],
+        "action": "DoNothing",
+        "timeout": 1500,
+        "next": [
+            "活动1_剧情2_关卡_票零_返回1"
+        ]
+    },
+    "活动1_剧情2_关卡_票零_返回1": {
+        "recognition": "OCR",
+        "expected": "返回",
+        "roi": [
+            55,
+            1455,
+            110,
+            70
+        ],
+        "action": "Click",
+        "target": [
+            102,
+            1492
+        ],
+        "post_delay": 2500,
+        "timeout": 8000,
+        "next": [
+            "活动1_剧情2_关卡_票零_返回2"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_关卡_票零_返回2": {
+        "recognition": "OCR",
+        "expected": "返回",
+        "roi": [
+            55,
+            1455,
+            110,
+            70
+        ],
+        "action": "Click",
+        "target": [
+            102,
+            1492
+        ],
+        "post_delay": 2500,
+        "timeout": 8000,
+        "next": [
+            "活动1_剧情2_结束"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_关卡_12已清": {
+        "recognition": "OCR",
+        "expected": "CLEAR",
+        "roi": [
+            300,
+            1235,
+            180,
+            80
+        ],
+        "action": "DoNothing",
+        "timeout": 1500,
+        "next": [
+            "活动1_剧情2_点11"
+        ]
+    },
+    "活动1_剧情2_点11": {
+        "recognition": "OCR",
+        "expected": "1-11",
+        "roi": [
+            380,
+            1080,
+            110,
+            70
+        ],
+        "action": "Click",
+        "target": true,
+        "post_delay": 1500,
+        "timeout": 3000,
+        "next": [
+            "活动1_剧情2_入口"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_关卡_12存在": {
+        "recognition": "OCR",
+        "expected": "1-12",
+        "roi": [
+            380,
+            1220,
+            110,
+            80
+        ],
+        "action": "Click",
+        "target": true,
+        "post_delay": 1500,
+        "timeout": 2000,
+        "next": [
+            "活动1_剧情2_入口"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_关卡_ACCESS": {
+        "recognition": "OCR",
+        "expected": "ACCESS",
+        "roi": [
+            220,
+            1220,
+            320,
+            100
+        ],
+        "action": "Click",
+        "target": [
+            424,
+            1123
+        ],
+        "post_delay": 1500,
+        "timeout": 2000,
+        "next": [
+            "活动1_剧情2_入口"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_判故事详情": {
+        "recognition": "OCR",
+        "expected": "快速战斗",
+        "roi": [
+            430,
+            1330,
+            220,
+            90
+        ],
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "活动1_剧情2_点快速战斗",
+            "活动1_剧情2_点进入战斗"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_点快速战斗": {
+        "recognition": "ColorMatch",
+        "roi": [
+            470,
+            1355,
+            170,
+            55
+        ],
+        "method": 4,
+        "lower": [
+            [
+                170,
+                70,
+                0
+            ]
+        ],
+        "upper": [
+            [
+                255,
+                210,
+                160
+            ]
+        ],
+        "count": 2000,
+        "connected": false,
+        "action": "Click",
+        "target": [
+            547,
+            1383
+        ],
+        "post_delay": 1500,
+        "timeout": 3000,
+        "max_hit": 12,
+        "next": [
+            "活动1_剧情2_入口"
+        ],
+        "on_error": [
+            "活动1_剧情2_点进入战斗"
+        ]
+    },
+    "活动1_剧情2_点进入战斗": {
+        "recognition": "OCR",
+        "expected": "进入战斗",
+        "roi": [
+            400,
+            1410,
+            290,
+            100
+        ],
+        "action": "Click",
+        "target": true,
+        "post_delay": 3000,
+        "timeout": 360000,
+        "next": [
+            "活动1_剧情2_入口"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_判快速战斗弹窗": {
+        "recognition": "OCR",
+        "expected": "自订的次数",
+        "roi": [
+            100,
+            720,
+            520,
+            130
+        ],
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "活动1_剧情2_点MAX"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_点MAX": {
+        "recognition": "OCR",
+        "expected": "MAX",
+        "roi": [
+            450,
+            990,
+            180,
+            110
+        ],
+        "action": "Click",
+        "target": true,
+        "post_delay": 1000,
+        "timeout": 4000,
+        "next": [
+            "活动1_剧情2_点进行战斗"
+        ],
+        "on_error": [
+            "活动1_剧情2_点进行战斗"
+        ]
+    },
+    "活动1_剧情2_点进行战斗": {
+        "recognition": "OCR",
+        "expected": "进行战斗",
+        "roi": [
+            380,
+            1080,
+            280,
+            100
+        ],
+        "action": "Click",
+        "target": true,
+        "post_delay": 3000,
+        "timeout": 6000,
+        "next": [
+            "活动1_剧情2_入口"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_判故事结算": {
+        "recognition": "OCR",
+        "expected": "点击任意处进行下一步",
+        "roi": [
+            230,
+            1370,
+            280,
+            70
+        ],
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "活动1_剧情2_点结算下一步"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_点结算下一步": {
+        "recognition": "OCR",
+        "expected": "点击任意处进行下一步",
+        "roi": [
+            230,
+            1370,
+            280,
+            70
+        ],
+        "action": "Click",
+        "target": true,
+        "post_delay": 2000,
+        "timeout": 5000,
+        "next": [
+            "活动1_剧情2_入口"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_判对话页": {
+        "recognition": "OCR",
+        "expected": "跳过",
+        "roi": [
+            560,
+            60,
+            160,
+            90
+        ],
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "活动1_剧情2_点跳过"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_点跳过": {
+        "recognition": "OCR",
+        "expected": "跳过",
+        "roi": [
+            560,
+            60,
+            160,
+            90
+        ],
+        "action": "Click",
+        "target": true,
+        "post_delay": 1200,
+        "timeout": 5000,
+        "next": [
+            "活动1_剧情2_入口"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_判区域切换": {
+        "recognition": "OCR",
+        "expected": "前往区域",
+        "roi": [
+            280,
+            850,
+            130,
+            90
+        ],
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "活动1_剧情2_点黑区"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_点黑区": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            360,
+            1250
+        ],
+        "post_delay": 1500,
+        "timeout": 5000,
+        "next": [
+            "活动1_剧情2_入口"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_判STORY1列表": {
+        "recognition": "OCR",
+        "expected": "活动关卡",
+        "roi": [
+            0,
+            100,
+            160,
+            60
+        ],
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "活动1_剧情2_转剧情1"
+        ],
+        "on_error": [
+            "活动1_剧情2_入口"
+        ]
+    },
+    "活动1_剧情2_转剧情1": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "timeout": 3000,
+        "next": [
+            "活动1_剧情1_入口"
+        ]
+    },
+    "活动1_剧情2_结束": {
+        "recognition": "OCR",
+        "expected": "活动地区",
+        "roi": [
+            0,
+            100,
+            160,
+            70
+        ],
+        "action": "DoNothing",
+        "timeout": 10000
     }
 }
