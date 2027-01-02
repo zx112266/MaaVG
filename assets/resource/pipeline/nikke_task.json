@@ -147,10 +147,10 @@
         "recognition": "OCR",
         "expected": "^任务$",
         "roi": [
-            600,
-            380,
-            160,
-            100
+            590,
+            455,
+            130,
+            75
         ],
         "action": "Click",
         "target": true,
